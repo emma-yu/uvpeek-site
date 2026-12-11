@@ -4,17 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pilo · 一只常驻菜单栏的小信鸽</title>
-<meta name="description" content="AI 时代独立开发者的菜单栏伴侣。Pilo 是一只常驻 macOS 菜单栏的小信鸽，替你看着所有 Git 仓库 —— 草稿、静默仓库、常用 prompt 一键召唤，每天傍晚一封回顾信。v0.5.1 已发布，macOS 14+，纯本地，MIT 开源。">
+<meta name="description" content="Pilo 是 macOS 菜单栏里的小信鸽，帮你照看 Git 仓库。它也能独立预览 Markdown，支持目录、表格、搜索和三色彩笔。笔迹留在本机。macOS 14+，MIT 开源。">
 <link rel="canonical" href="https://xinxinmingde.com/pilo.html">
 <link rel="icon" type="image/png" href="assets/pilo/postalstamp.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Pilo · A serif menu bar pigeon for your Git repos">
-<meta property="og:description" content="The careful look before you push. Local, no LLM, no data leaves your Mac.">
+<meta property="og:description" content="Watch over your Git repos, read Markdown in a paper-like window, and mark it up with three pens. Your annotations stay on your Mac.">
 <meta property="og:image" content="https://xinxinmingde.com/assets/pilo/waxsealpilo.png">
 <meta property="og:url" content="https://xinxinmingde.com/pilo.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pilo · A serif menu bar pigeon">
-<meta name="twitter:description" content="The careful look before you push.">
+<meta name="twitter:description" content="A macOS companion for your Git repos, with a read-only Markdown reader and three annotation pens.">
 <meta name="twitter:image" content="https://xinxinmingde.com/assets/pilo/waxsealpilo.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -460,7 +460,96 @@
     font-style: normal;
   }
 
-  /* ───── Features (2x2 pillars) ───── */
+  /* ───── Features ───── */
+  .markdown-feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 48px);
+    padding: clamp(22px, 4vw, 40px);
+    margin-bottom: 22px;
+    border: 1px solid var(--paper-border);
+    border-radius: var(--r-card);
+    background: var(--pilo-paper);
+    box-shadow: var(--shadow-soft);
+  }
+  .markdown-feature h3 {
+    margin-bottom: 10px;
+    font: 600 clamp(22px, 3vw, 32px)/1.3 var(--serif);
+  }
+  .markdown-feature p {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #5E554B;
+  }
+  .markdown-feature p + p { margin-top: 12px; }
+  .markdown-feature kbd { font: 0.95em var(--mono); }
+
+  .markdown-sample {
+    --pen-yellow: #E5D520;
+    --pen-red: #B84B4A;
+    --pen-blue: var(--pilo-blue-dark);
+    min-width: 0;
+    border: 1px solid var(--paper-border);
+    border-radius: 12px;
+    background: #FFFDF7;
+    box-shadow: var(--shadow-med);
+  }
+  .markdown-sample-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--paper-border);
+    border-radius: 11px 11px 0 0;
+    background: #F6EDDC;
+    color: #685544;
+    font: 12px var(--mono);
+  }
+  .markdown-sample-pens { display: flex; gap: 7px; }
+  .markdown-sample-pens span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--pen-color);
+  }
+  .markdown-sample-page { padding: 19px clamp(14px, 3vw, 25px) 23px; }
+  .markdown-sample-page h4 {
+    margin-bottom: 7px;
+    font: 600 20px/1.4 var(--serif);
+  }
+  .markdown-sample-page mark {
+    color: inherit;
+    background: linear-gradient(transparent 26%, #E5D52075 26% 90%, transparent 90%);
+    padding-inline: 2px;
+  }
+  .markdown-sample-page table {
+    width: 100%;
+    margin-top: 13px;
+    border-collapse: collapse;
+    display: table;
+    font-size: 12px;
+    text-align: left;
+  }
+  .markdown-sample-page th, .markdown-sample-page td {
+    padding: 6px 8px;
+    border: 1px solid var(--paper-border);
+  }
+  .markdown-sample-page th { background: #F9F1E4; }
+  .markdown-sample-underline {
+    text-decoration: underline 2px var(--pen-red);
+    text-underline-offset: 3px;
+  }
+  .markdown-sample-circle { position: relative; white-space: nowrap; }
+  .markdown-sample-circle::after {
+    content: '';
+    position: absolute;
+    inset: -3px -6px;
+    border: 2px solid var(--pen-blue);
+    border-radius: 54% 46% 48% 52%;
+    transform: rotate(-7deg);
+  }
   .features {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -634,6 +723,10 @@
     border-radius: 4px;
     margin-right: 4px;
   }
+  .hero-ctas-meta a {
+    color: var(--pilo-blue-dark);
+    text-underline-offset: 3px;
+  }
 
   /* ───── Download card (Install primary block) ───── */
   .download-card {
@@ -732,6 +825,7 @@
     border: 1px solid var(--paper-border);
     font-style: normal;
   }
+  .dc-note a { color: var(--pilo-blue-dark); }
 
   /* "或者" divider */
   .install-or {
@@ -997,6 +1091,7 @@
     .reveal.in .stagger.problem-grid > * { transform: none !important; }
     .reveal .stagger.problem-grid > * { transform: translateY(14px) !important; }
     .features { grid-template-columns: 1fr; }
+    .markdown-feature { grid-template-columns: 1fr; }
     .feat h3 { padding-right: 60px; }
     .trust-wrap { padding: 40px 28px; }
     .local-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -1136,9 +1231,11 @@
       </a>
     </div>
     <div class="hero-ctas-meta">
-      <b>v0.5.1</b>
-      <span class="zh">macOS 14+ · 免费 · MIT</span>
-      <span class="en">macOS 14+ · free · MIT</span>
+      <b>v0.6.4</b>
+      <a href="#markdown">
+        <span class="zh">Markdown 预览与彩笔</span>
+        <span class="en">Markdown reader and pens</span>
+      </a>
     </div>
 
     <div class="hero-pills">
@@ -1233,17 +1330,63 @@
 <section id="features" class="reveal">
   <div class="section-head center">
     <div class="eyebrow">
-      <span class="zh">四张邮票</span><span class="en">Four stamps</span>
+      <span class="zh">功能</span><span class="en">Features</span>
     </div>
     <h2>
-      <span class="zh">不只是安全检查 ——<br>它陪你走完每一个仓库。</span>
-      <span class="en">More than a scanner —<br>a companion for every repo.</span>
+      <span class="zh">读文档，也照看你的仓库。</span>
+      <span class="en">Read docs and keep an eye on your repos.</span>
     </h2>
-    <p>
-      <span class="zh">Pilo 把 git 这件冷冰冰的事，写成了一段日常仪式。</span>
-      <span class="en">Pilo turns the cold ritual of git into something almost warm.</span>
-    </p>
   </div>
+
+  <article class="markdown-feature" id="markdown" aria-labelledby="markdown-title">
+    <div>
+      <h3 id="markdown-title">
+        <span class="zh">Markdown 预览与彩笔</span>
+        <span class="en">Read and mark up Markdown</span>
+      </h3>
+      <p>
+        <span class="zh">在访达右键点击 .md 或 .markdown，选择「打开方式 → Pilo」。下载文件夹里的文档也能在独立窗口里读，表格排得整齐，还能搜索、复制。有四个或更多标题时，可以用目录跳转。</span>
+        <span class="en">Right-click a .md or .markdown file in Finder and choose Open With → Pilo. Files in Downloads open in their own window too, with formatted tables, search, and copy. A table of contents appears for documents with four or more headings.</span>
+      </p>
+      <p>
+        <span class="zh">用荧光黄划重点、朱砂红画线、墨水蓝圈出词句。用橡皮擦擦掉一段笔迹，或按 <kbd>⌘Z</kbd> 撤销。笔迹只保存在这台 Mac 的 Pilo 里，原文件保持只读。</span>
+        <span class="en">Highlight in yellow, underline in vermilion, or circle a phrase in ink blue. Erase part of a stroke or press <kbd>⌘Z</kbd> to undo. Pilo saves your marks on this Mac and keeps the original file read-only.</span>
+      </p>
+    </div>
+
+    <div class="markdown-sample" aria-hidden="true">
+      <div class="markdown-sample-bar">
+        <span class="zh">阅读笔记.md</span><span class="en">reading-notes.md</span>
+        <div class="markdown-sample-pens">
+          <span style="--pen-color:var(--pen-yellow)"></span>
+          <span style="--pen-color:var(--pen-red)"></span>
+          <span style="--pen-color:var(--pen-blue)"></span>
+        </div>
+      </div>
+      <div class="markdown-sample-page">
+        <h4><span class="zh">阅读笔记</span><span class="en">Reading notes</span></h4>
+        <p><span class="zh">先读<mark>摘要和结论</mark>，再看数据。</span><span class="en">Start with the <mark>summary and findings</mark>.</span></p>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><span class="zh">章节</span><span class="en">Section</span></th>
+              <th scope="col"><span class="zh">进度</span><span class="en">Status</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="zh">摘要</span><span class="en">Summary</span></td>
+              <td><span class="markdown-sample-underline"><span class="zh">已读</span><span class="en">Read</span></span></td>
+            </tr>
+            <tr>
+              <td><span class="zh">数据</span><span class="en">Data</span></td>
+              <td><span class="markdown-sample-circle"><span class="zh">待复看</span><span class="en">Revisit</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </article>
 
   <div class="features stagger">
     <div class="feat" style="--i:0">
@@ -1362,8 +1505,8 @@
     </div>
 
     <p class="local-foot">
-      <span class="zh">唯一的网络请求 —— 调一次 GitHub 公开 API 判断仓库公开/私有（无 token、24h 缓存）。<code>grep URLSession</code> 整个仓库，只有一处。</span>
-      <span class="en">The only network call — GitHub's unauthenticated public API to check repo visibility (no token, 24h cache). <code>grep URLSession</code> across the whole repo: exactly one hit.</span>
+      <span class="zh">Pilo 通过 GitHub 的公开接口检查版本更新和仓库可见性。Markdown 正文和笔迹保存在本机。</span>
+      <span class="en">Pilo uses public GitHub endpoints to check for updates and look up repository visibility. Markdown content and annotations stay on your Mac.</span>
     </p>
   </div>
 </section>
@@ -1379,30 +1522,34 @@
       <span class="en">Two ways to get Pilo.</span>
     </h2>
     <p>
-      <span class="zh">v0.5.1 刚发布。直接下载装好就用，或者从源码自己编译一份。</span>
-      <span class="en">v0.5.1 just shipped. Grab the .zip and you're running, or build from source yourself.</span>
+      <span class="zh">下载适用于 macOS 的安装包，或从源码编译。</span>
+      <span class="en">Download the macOS app or build it from source.</span>
     </p>
   </div>
 
   <!-- Primary: download card -->
   <div class="download-card">
-    <span class="dc-version">v0.5.1 · <span class="zh">最新</span><span class="en">latest</span></span>
+    <span class="dc-version">v0.6.4</span>
     <h3>
       <span class="zh">Pilo · macOS 版</span>
       <span class="en">Pilo for macOS</span>
     </h3>
     <p class="dc-meta">
-      <span class="zh">universal 二进制 · macOS 14.0+ · 几 MB 的小信鸽</span>
-      <span class="en">universal binary · macOS 14.0+ · a few MB of pigeon</span>
+      <span class="zh">支持 Apple 芯片和 Intel · macOS 14 或更高版本</span>
+      <span class="en">Apple silicon and Intel · macOS 14 or later</span>
     </p>
     <a class="dc-btn" href="https://github.com/emma-yu/Pilo/releases/latest" target="_blank" rel="noopener">
       <svg><use href="#i-download"/></svg>
-      <span class="zh">下载 Pilo v0.5.1</span>
-      <span class="en">Download Pilo v0.5.1</span>
+      <span class="zh">下载 macOS 版</span>
+      <span class="en">Download for macOS</span>
     </a>
     <p class="dc-note">
-      <span class="zh">解压后把 <code>Pilo.app</code> 拖进 Applications。<br>第一次打开请<strong>右键 → 打开</strong>（暂未签名，绕过 Gatekeeper）。</span>
-      <span class="en">Unzip, drag <code>Pilo.app</code> into Applications.<br>First launch: <strong>right-click → Open</strong> (unsigned, Gatekeeper bypass).</span>
+      <span class="zh">解压后把 <code>Pilo.app</code> 拖进「应用程序」。如果刚从 GitHub 下载的 Pilo 在首次启动时被 macOS 拦截，先尝试打开，再前往「系统设置 → 隐私与安全性 → 仍要打开」。<a href="https://support.apple.com/zh-cn/102445" target="_blank" rel="noopener">Apple 操作说明</a></span>
+      <span class="en">Unzip and drag <code>Pilo.app</code> into Applications. If macOS blocks the copy you downloaded from GitHub, try to open it once, then choose Open Anyway in System Settings → Privacy &amp; Security. <a href="https://support.apple.com/en-us/102445" target="_blank" rel="noopener">Apple instructions</a></span>
+      <br>
+      <a href="https://github.com/emma-yu/Pilo/releases/tag/v0.6.4" target="_blank" rel="noopener">
+        <span class="zh">v0.6.4 发布说明</span><span class="en">v0.6.4 release notes</span>
+      </a>
     </p>
   </div>
 
@@ -1446,7 +1593,7 @@
     </div>
     <h2>
       <span class="zh">几个老实回答。</span>
-      <span class="en">Three honest answers.</span>
+      <span class="en">A few honest answers.</span>
     </h2>
   </div>
 
@@ -1495,12 +1642,26 @@
       </summary>
       <div class="faq-body">
         <p>
-          <span class="zh">最直接的方式 —— <strong>读源码</strong>。Pilo 在 <a href="https://github.com/emma-yu/Pilo" target="_blank" rel="noopener">github.com/emma-yu/Pilo</a> 完全 MIT 开源。<strong>唯一的网络请求</strong>写在 <code>GitHubVisibility.swift</code> 一个文件里。<code>grep URLSession</code> 整个仓库，只有这一处。</span>
-          <span class="en">The directest way — <strong>read the source</strong>. Pilo is fully MIT-open at <a href="https://github.com/emma-yu/Pilo" target="_blank" rel="noopener">github.com/emma-yu/Pilo</a>. The <strong>only network call</strong> lives in <code>GitHubVisibility.swift</code>. <code>grep URLSession</code> across the repo — exactly one hit.</span>
+          <span class="zh">Pilo 以 MIT 协议开源。可以在 <code>MarkdownInkStore.swift</code> 查看笔迹如何保存，也可以在 <code>GitHubVisibility.swift</code> 和 <code>UpdateChecker.swift</code> 查看 GitHub 请求。<a href="https://github.com/emma-yu/Pilo" target="_blank" rel="noopener">查看源码</a></span>
+          <span class="en">Pilo is MIT-licensed. See <code>MarkdownInkStore.swift</code> for local annotation storage and <code>GitHubVisibility.swift</code> and <code>UpdateChecker.swift</code> for the GitHub requests. <a href="https://github.com/emma-yu/Pilo" target="_blank" rel="noopener">Read the source</a></span>
+        </p>
+      </div>
+    </details>
+
+    <details class="faq-item" style="--i:3">
+      <summary>
+        <span class="zh">关闭 Markdown 窗口，下次还有笔迹吗？</span>
+        <span class="en">Will my marks be there when I reopen a Markdown file?</span>
+        <span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+      </summary>
+      <div class="faq-body">
+        <p>
+          <span class="zh">有，访达打开的非项目文件也一样。在同一台 Mac 上用 Pilo 打开同一路径、内容未改动的文件，之前的笔迹就会恢复。移动、重命名或编辑文件后，Pilo 会为它打开一份新的标注。</span>
+          <span class="en">Yes, including files opened from Finder outside a project. Open the unchanged file from the same location in Pilo on the same Mac and your marks will reappear. If you move, rename, or edit the file, Pilo starts a fresh set of annotations.</span>
         </p>
         <p>
-          <span class="zh">如果你不想要那一次：在设置里关掉，整个 app 零网络。</span>
-          <span class="en">Don't want even that one? Disable it in Settings — zero network from then on.</span>
+          <span class="zh">如果你曾用不支持表格的预览版标注过含表格的文档，旧笔迹仍保存在本机。带表格的新排版会从一份空白标注开始。</span>
+          <span class="en">If you marked up a document with tables in a preview build before table support, your old marks remain on this Mac. The new table layout starts with a fresh set of annotations.</span>
         </p>
       </div>
     </details>
